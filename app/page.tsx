@@ -57,18 +57,18 @@ const skills = [
   ["Additional languages", "Java, C, C++"],
 ];
 const heading = "text-3xl font-bold leading-tight tracking-tight sm:text-5xl";
-const section = "border-t border-stone-300 py-12 sm:py-20";
-const action = "inline-flex rounded-full border border-stone-400 px-4 py-2 text-sm font-semibold text-stone-900 hover:border-teal-700 hover:text-teal-800";
+const section = "border-t border-stone-700 py-12 sm:py-20";
+const action = "inline-flex rounded-full border border-stone-600 px-4 py-2 text-sm font-semibold text-stone-100 hover:border-teal-400 hover:text-teal-300";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#f7f5ef] text-stone-900">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-3">Skip to content</a>
-      <header className="border-b border-stone-300">
+    <div className="min-h-screen bg-[#101314] text-stone-100">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-[#191e20] focus:p-3">Skip to content</a>
+      <header className="border-b border-stone-700">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <a href="#hero" className="w-fit font-bold text-stone-900 hover:text-teal-800">Lakshay Bansal</a>
+          <a href="#hero" className="w-fit font-bold text-stone-100 hover:text-teal-300">Lakshay Bansal</a>
           <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            {navigation.map(([label, href]) => <a key={href} className="hover:text-teal-800 hover:underline" href={href}>{label}</a>)}
+            {navigation.map(([label, href]) => <a key={href} className="hover:text-teal-300 hover:underline" href={href}>{label}</a>)}
             <a className={action} href="/resume.pdf">Résumé</a>
           </nav>
         </div>
@@ -77,10 +77,10 @@ export default function Home() {
       <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5">
         <section id="hero" className="grid gap-8 py-14 sm:py-24 lg:grid-cols-[2fr_1fr] lg:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-teal-800">Albany, New York</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-teal-300">Albany, New York</p>
             <h1 className="mt-4 text-5xl font-bold leading-none sm:text-7xl">Lakshay Bansal</h1>
-            <p className="mt-4 text-2xl font-semibold text-teal-900 sm:text-4xl">Data &amp; Backend Engineer</p>
-            <p className="mt-5 max-w-xl text-lg text-stone-700">
+            <p className="mt-4 text-2xl font-semibold text-teal-200 sm:text-4xl">Data &amp; Backend Engineer</p>
+            <p className="mt-5 max-w-xl text-lg text-stone-300">
               I build and troubleshoot healthcare data pipelines at Levrx Technology.
               Outside work, I build tools for image forensics, routing, and strategy discovery.
             </p>
@@ -89,11 +89,11 @@ export default function Home() {
               <a href="#contact" className={action}>Get in touch</a>
             </div>
           </div>
-          <aside aria-label="Engineering focus" className="border-l-2 border-teal-800 pl-5">
+          <aside aria-label="Engineering focus" className="border-l-2 border-teal-500 pl-5">
             <p className="text-base font-semibold">Production ETL</p>
-            <p className="mt-1 text-sm text-stone-700">SQL · Python · FME · AWS S3</p>
+            <p className="mt-1 text-sm text-stone-300">SQL · Python · FME · AWS S3</p>
             <p className="mt-4 text-base font-semibold">B.S. Computer Science, cum laude</p>
-            <p className="mt-1 text-sm text-stone-700">University at Albany</p>
+            <p className="mt-1 text-sm text-stone-300">University at Albany</p>
           </aside>
         </section>
 
@@ -101,14 +101,14 @@ export default function Home() {
           <h2 className={heading}>Selected work</h2>
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {projects.map((project, index) => (
-              <article key={project.title} className={index < 2 ? "flex flex-col rounded-2xl bg-teal-950 p-6 text-white sm:p-8" : "flex flex-col rounded-2xl border border-stone-300 bg-white/60 p-6"}>
+              <article key={project.title} className={index < 2 ? "flex flex-col rounded-2xl bg-teal-950 p-6 text-white sm:p-8" : "flex flex-col rounded-2xl border border-stone-700 bg-[#191e20] p-6"}>
                 <h3 className="text-2xl font-bold">{project.title}</h3>
-                <p className={index < 2 ? "mt-3 text-teal-50" : "mt-3 text-stone-700"}>{project.description}</p>
-                <p className={index < 2 ? "mb-4 mt-3 text-sm text-teal-200" : "mb-4 mt-3 text-sm text-stone-600"}>{project.stack}</p>
+                <p className={index < 2 ? "mt-3 text-teal-50" : "mt-3 text-stone-300"}>{project.description}</p>
+                <p className={index < 2 ? "mb-4 mt-3 text-sm text-teal-200" : "mb-4 mt-3 text-sm text-stone-400"}>{project.stack}</p>
                 {(project.live || project.code) && (
                   <div className="mt-auto flex flex-wrap gap-4 text-sm font-semibold">
-                    {project.live && <a className="underline hover:text-teal-500" href={project.live}>{project.live === "/genesis" ? "Private demo" : "Open live project"}</a>}
-                    {project.code && <a className="underline hover:text-teal-500" href={project.code}>View source</a>}
+                    {project.live && <a className="underline hover:text-teal-300" href={project.live}>{project.live === "/genesis" ? "Private demo" : "Open live project"}</a>}
+                    {project.code && <a className="underline hover:text-teal-300" href={project.code}>View source</a>}
                   </div>
                 )}
               </article>
@@ -119,11 +119,11 @@ export default function Home() {
         <section id="experience" className={section}>
           <div className="grid gap-6 sm:grid-cols-[1fr_2fr]">
             <h2 className={heading}>Experience</h2>
-            <article className="border-l-2 border-teal-800 pl-5 sm:pl-8">
-              <p className="font-semibold text-teal-800">June 2026 – Present · Troy, New York</p>
+            <article className="border-l-2 border-teal-500 pl-5 sm:pl-8">
+              <p className="font-semibold text-teal-300">June 2026 – Present · Troy, New York</p>
               <h3 className="mt-2 text-3xl font-bold">ETL Developer</h3>
-              <p className="text-lg text-stone-700">Levrx Technology, Inc.</p>
-              <ul className="mt-5 list-disc space-y-3 pl-5 text-stone-700">
+              <p className="text-lg text-stone-300">Levrx Technology, Inc.</p>
+              <ul className="mt-5 list-disc space-y-3 pl-5 text-stone-300">
                 <li>Build and maintain production pipelines for healthcare and pharmacy benefit data.</li>
                 <li>Use FME, SQL, Python, and AWS S3 to ingest files, transform records, and validate outputs.</li>
                 <li>Create reusable preprocessors and loaders to automate recurring client workflows.</li>
@@ -137,9 +137,9 @@ export default function Home() {
           <h2 className={heading}>Technical skills</h2>
           <dl className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {skills.map(([name, detail]) => (
-              <div key={name} className="border-b border-stone-300 py-4">
+              <div key={name} className="border-b border-stone-700 py-4">
                 <dt className="text-lg font-bold">{name}</dt>
-                <dd className="mt-1 text-stone-700">{detail}</dd>
+                <dd className="mt-1 text-stone-300">{detail}</dd>
               </div>
             ))}
           </dl>
@@ -151,8 +151,8 @@ export default function Home() {
             <div>
               <h3 className="text-2xl font-bold">University at Albany, SUNY</h3>
               <p className="mt-1 text-lg">B.S. in Computer Science · Cum Laude</p>
-              <p className="mt-1 text-sm text-stone-700">Albany, New York · May 2026</p>
-              <p className="mt-3 text-stone-700">Coursework in algorithms, databases, operating systems, networks, cryptography, software engineering, machine learning, and AI.</p>
+              <p className="mt-1 text-sm text-stone-300">Albany, New York · May 2026</p>
+              <p className="mt-3 text-stone-300">Coursework in algorithms, databases, operating systems, networks, cryptography, software engineering, machine learning, and AI.</p>
             </div>
           </div>
         </section>
@@ -162,7 +162,7 @@ export default function Home() {
           <div className="mt-7 grid gap-7 sm:grid-cols-2">
             <div>
               <h3 className="text-xl font-bold">Honors</h3>
-              <ul className="mt-3 space-y-3 text-stone-700">
+              <ul className="mt-3 space-y-3 text-stone-300">
                 <li>Runner-up, Best Computer Science Capstone Project · May 2026</li>
                 <li>Dean&apos;s List, University at Albany · Spring 2026</li>
                 <li>Second place, AI2EM Competition · April 2024</li>
@@ -170,7 +170,7 @@ export default function Home() {
             </div>
             <div>
               <h3 className="text-xl font-bold">Certifications</h3>
-              <ul className="mt-3 space-y-3 text-stone-700">
+              <ul className="mt-3 space-y-3 text-stone-300">
                 <li>Stanford University · Algorithms and Introduction to Statistics</li>
                 <li>IBM · Introduction to Artificial Intelligence and Introduction to Hardware and Operating Systems</li>
                 <li>Great Learning · SQL for Data Science</li>
@@ -182,7 +182,7 @@ export default function Home() {
         <section id="about" className={section}>
           <div className="grid gap-6 sm:grid-cols-[1fr_2fr]">
             <h2 className={heading}>About me</h2>
-            <p className="max-w-2xl text-xl text-stone-700">
+            <p className="max-w-2xl text-xl text-stone-300">
               I like tracing a problem from the incoming file or API request to the output someone relies on.
               That might mean figuring out why an ETL run rejected a batch, or designing an experiment to see
               whether a learned rule still works on inputs it has never seen.
@@ -202,10 +202,10 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-stone-300">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-stone-700">
+      <footer className="border-t border-stone-700">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-stone-300">
           <p>© {new Date().getFullYear()} Lakshay Bansal</p>
-          <a className="underline hover:text-teal-800" href="#hero">Back to top</a>
+          <a className="underline hover:text-teal-300" href="#hero">Back to top</a>
         </div>
       </footer>
     </div>
