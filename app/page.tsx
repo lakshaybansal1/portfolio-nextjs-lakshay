@@ -287,6 +287,13 @@ export default function Home() {
           />
 
           <ProjectCard
+            title="GENESIS — Strategy Discovery Research"
+            description="Experimental engine that searches for finite-state strategies from examples and compares evolutionary search with random search on unseen inputs. The demo is password-protected."
+            stack="Python • JavaScript • Evolutionary Search • Next.js"
+            live="/genesis"
+          />
+
+          <ProjectCard
             title="Labourie — Labor Marketplace"
             description="Full-stack labor marketplace connecting workers with customers through secure authentication, job management, Stripe payments, automated payouts, and platform analytics."
             stack="Next.js • PostgreSQL • Auth.js • Stripe • Tailwind CSS"
