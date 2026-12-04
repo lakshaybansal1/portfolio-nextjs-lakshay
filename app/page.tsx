@@ -2,44 +2,18 @@ import ProjectCard from "../components/ProjectCard";
 
 const YEAR = new Date().getFullYear();
 
-const technologies = [
-  "Python",
-  "FastAPI",
-  "React",
-  "Next.js",
-  "AWS",
-  "SQL",
-  "PostgreSQL",
-  "Docker",
-  "FME",
-  "Git",
-  "GitHub",
-  "Java",
-  "TypeScript",
-];
-
-const highlights = [
-  { value: "2+", label: "Years Programming" },
-  { value: "15+", label: "Projects Built" },
-  { value: "6+", label: "Programming Languages" },
-  { value: "4", label: "Awards & Honors" },
-];
-
 export default function Home() {
   return (
-    <main className="container max-w-5xl px-5 pb-28" id="main">
+    <div className="container mx-auto max-w-6xl px-5 pb-20">
       <a href="#main" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
 
       {/* Sticky navigation */}
       <header className="sticky-nav flex flex-wrap items-center justify-between gap-4 px-1 py-3">
-        <div>
-          <h1 className="text-3xl font-bold">Lakshay Bansal</h1>
-          <p className="text-sm opacity-80">
-            Software Engineer · ETL Developer · Backend &amp; Data Engineering
-          </p>
-        </div>
+        <a href="#hero" className="text-lg font-bold tracking-tight">
+          Lakshay Bansal
+        </a>
 
         <nav
           className="flex flex-wrap gap-4 text-sm"
@@ -74,83 +48,82 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* Hero */}
-      <section id="hero" className="mt-10">
-        <p className="mb-2 text-sm font-medium uppercase tracking-wider opacity-70">
-          Backend Engineering · Data Engineering · Artificial Intelligence
+      <main id="main" tabIndex={-1}>
+      <section id="hero" className="relative mt-8 overflow-hidden rounded-3xl border border-sky-300/20 bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950 px-6 py-14 sm:px-12 sm:py-20">
+        <p className="text-sm font-medium text-sky-200">Albany, New York · ETL Developer at Levrx Technology</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-white sm:text-6xl">
+          Lakshay Bansal
+          <span className="mt-2 block text-sky-200">Data &amp; Backend Engineer</span>
+        </h1>
+        <p className="mt-5 max-w-2xl text-base text-slate-200 sm:text-lg">
+          I build and troubleshoot production healthcare data pipelines with SQL, Python,
+          FME, and AWS S3. My projects explore what happens when those same engineering
+          habits meet machine learning and optimization.
         </p>
-
-        <h2 className="max-w-4xl text-3xl font-semibold sm:text-5xl">
-          <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-cyan-200 bg-clip-text text-transparent">
-            Software Engineer specializing in backend development, data
-            engineering, and intelligent systems.
-          </span>
-        </h2>
-
-        <p className="section-subtle mt-4 max-w-3xl">
-          Computer Science graduate from the University at Albany, Cum Laude,
-          and ETL Developer at Levrx Technology. I build scalable backend
-          systems, healthcare data pipelines, cloud-based applications, and
-          AI-powered software using Python, SQL, FastAPI, React, Next.js, AWS,
-          and FME.
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a className="btn btn-primary" href="#projects">
-            View Projects
-          </a>
-
-          <a className="btn" href="#experience">
-            View Experience
-          </a>
-
-          <a
-            className="btn"
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download Resume
-          </a>
-
-          <a
-            className="btn"
-            href="https://github.com/lakshaybansal1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-
-          <a
-            className="btn"
-            href="https://www.linkedin.com/in/lakshay-bansal-274564220"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
-
-          <a className="btn" href="mailto:lakshaybansal655@gmail.com">
-            Email Me
-          </a>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a className="btn btn-primary" href="#projects">Explore my work</a>
+          <a className="btn bg-slate-900/70" href="/resume.pdf">View résumé</a>
+          <a className="btn bg-slate-900/70" href="#contact">Contact me</a>
         </div>
       </section>
 
-      {/* Highlights */}
-      <section
-        className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-        aria-label="Career highlights"
-      >
-        {highlights.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-2xl border border-[var(--border)] p-5 text-center"
-          >
-            <p className="text-3xl font-bold">{item.value}</p>
-            <p className="section-subtle mt-1 text-sm">{item.label}</p>
-          </div>
-        ))}
+      {/* Projects */}
+      <section id="projects" className="mt-14">
+        <h2 className="section-title">Selected Projects</h2>
+
+        <p className="section-subtle mt-1">
+          Research prototypes, full-stack products, and systems built to answer specific engineering questions.
+        </p>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <ProjectCard
+            title="AI Photo Forensic Detector"
+            description="Capstone runner-up. Compared camera metadata with model predictions to flag inconsistencies for review. I presented the history and selective report-export features."
+            stack="Python • FastAPI • PyTorch • Next.js • React Native"
+            code="https://github.com/FBQuark/photo-forensic-detector"
+          />
+
+          <ProjectCard
+            title="GENESIS — Strategy Discovery Research"
+            description="Research prototype that learns finite-state rules from examples. Compare evolutionary and random search on 7,936 held-out binary strings in the password-protected demo."
+            stack="Python • JavaScript • Evolutionary Search • Next.js"
+            live="/genesis"
+          />
+
+          <ProjectCard
+            title="Labourie — Labor Marketplace"
+            description="Full-stack labor marketplace connecting workers with customers through secure authentication, job management, Stripe payments, automated payouts, and platform analytics."
+            stack="Next.js • PostgreSQL • Auth.js • Stripe • Tailwind CSS"
+            live="https://labourieinusa.netlify.app/"
+            code="https://github.com/lakshaybansal1/Labourie"
+          />
+
+          <ProjectCard
+            title="Package Assignment and Routing System"
+            description="Vehicle-routing optimization platform implementing Genetic Algorithms, Ant Colony Optimization, and Simulated Annealing on real-world road-network data."
+            stack="Python • Genetic Algorithm • Ant Colony Optimization • Simulated Annealing"
+          />
+
+          <ProjectCard
+            title="Tran Language Compiler & Interpreter"
+            description="Custom programming language implementation featuring lexical analysis, recursive-descent parsing, abstract syntax trees, runtime execution, and unit testing."
+            stack="Java • Compilers • Recursive-Descent Parsing • JUnit"
+            code="https://github.com/lakshaybansal1/tran-language-spec"
+          />
+
+          <ProjectCard
+            title="Nimbus AI — Stock Analytics Platform"
+            description="AI-powered stock market analytics platform providing investment insights, financial visualizations, strategy evaluation, and portfolio analysis."
+            stack="Next.js • Python • Supabase • PostgreSQL • Vercel"
+          />
+
+          <ProjectCard
+            title="Java CPU & Cache Simulator"
+            description="Cycle-accurate processor simulator featuring a custom instruction set architecture, two-pass assembler, memory hierarchy, and multi-level cache simulation."
+            stack="Java • Computer Architecture • JUnit • Custom ISA"
+            code="https://github.com/lakshaybansal1/java-cpu-simulator"
+          />
+        </div>
       </section>
 
       {/* Experience */}
@@ -168,9 +141,6 @@ export default function Home() {
             <div className="text-sm sm:text-right">
               <p>
                 <strong>Full-Time:</strong> Jun 2026 – Present
-              </p>
-              <p>
-                <strong>Part-Time:</strong> Apr 2026 – May 2026
               </p>
             </div>
           </div>
@@ -193,9 +163,8 @@ export default function Home() {
               datasets, and improve data quality and processing reliability.
             </li>
             <li>
-              Collaborate with software engineers and analysts to deliver
-              client integrations, backend automation, and scalable data
-              solutions.
+              Reconcile source files with database records and coordinate fixes
+              with engineers and analysts when validation finds a mismatch.
             </li>
           </ul>
         </div>
@@ -251,82 +220,6 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider opacity-70">
-            Featured Technologies
-          </h3>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {technologies.map((technology) => (
-              <span
-                key={technology}
-                className="rounded-full border border-[var(--border)] px-3 py-1 text-sm"
-              >
-                {technology}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section id="projects" className="mt-14">
-        <h2 className="section-title">Selected Projects</h2>
-
-        <p className="section-subtle mt-1">
-          Selected work in artificial intelligence, backend development,
-          optimization, and full-stack engineering.
-        </p>
-
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <ProjectCard
-            title="AI Photo Forensic Detector"
-            description="AI-powered digital image forensic platform that analyzes metadata, camera characteristics, and deep-learning predictions to identify potentially manipulated images and generate authenticity reports."
-            stack="Python • FastAPI • PyTorch • Next.js • React Native"
-            code="https://github.com/FBQuark/photo-forensic-detector"
-          />
-
-          <ProjectCard
-            title="GENESIS — Strategy Discovery Research"
-            description="Experimental engine that searches for finite-state strategies from examples and compares evolutionary search with random search on unseen inputs. The demo is password-protected."
-            stack="Python • JavaScript • Evolutionary Search • Next.js"
-            live="/genesis"
-          />
-
-          <ProjectCard
-            title="Labourie — Labor Marketplace"
-            description="Full-stack labor marketplace connecting workers with customers through secure authentication, job management, Stripe payments, automated payouts, and platform analytics."
-            stack="Next.js • PostgreSQL • Auth.js • Stripe • Tailwind CSS"
-            live="https://labourieinusa.netlify.app/"
-            code="https://github.com/lakshaybansal1/Labourie"
-          />
-
-          <ProjectCard
-            title="Package Assignment and Routing System"
-            description="Vehicle-routing optimization platform implementing Genetic Algorithms, Ant Colony Optimization, and Simulated Annealing on real-world road-network data."
-            stack="Python • Genetic Algorithm • Ant Colony Optimization • Simulated Annealing"
-          />
-
-          <ProjectCard
-            title="Tran Language Compiler & Interpreter"
-            description="Custom programming language implementation featuring lexical analysis, recursive-descent parsing, abstract syntax trees, runtime execution, and unit testing."
-            stack="Java • Compilers • Recursive-Descent Parsing • JUnit"
-            code="https://github.com/lakshaybansal1/tran-language-spec"
-          />
-
-          <ProjectCard
-            title="Nimbus AI — Stock Analytics Platform"
-            description="AI-powered stock market analytics platform providing investment insights, financial visualizations, strategy evaluation, and portfolio analysis."
-            stack="Next.js • Python • Supabase • PostgreSQL • Vercel"
-          />
-
-          <ProjectCard
-            title="Java CPU & Cache Simulator"
-            description="Cycle-accurate processor simulator featuring a custom instruction set architecture, two-pass assembler, memory hierarchy, and multi-level cache simulation."
-            stack="Java • Computer Architecture • JUnit • Custom ISA"
-            code="https://github.com/lakshaybansal1/java-cpu-simulator"
-          />
-        </div>
       </section>
 
       {/* Education */}
@@ -400,23 +293,9 @@ export default function Home() {
         <h2 className="section-title">About</h2>
 
         <p className="section-subtle mt-3 max-w-3xl">
-          I am a software engineer passionate about building scalable backend
-          systems, cloud-based applications, intelligent automation, and
-          data-driven solutions. My experience spans healthcare ETL systems,
-          AI-powered applications, algorithmic software, and full-stack
-          development.
-        </p>
-
-        <p className="section-subtle mt-3 max-w-3xl">
-          I enjoy solving challenging engineering problems involving
-          large-scale data processing, backend architecture, cloud computing,
-          API development, automation, and machine learning.
-        </p>
-
-        <p className="mt-3 text-sm opacity-80">
-          Interested In: Backend Engineering, Data Engineering, Distributed
-          Systems, Cloud Computing, Artificial Intelligence, and Full-Stack
-          Development
+          I graduated cum laude from the University at Albany with a B.S. in Computer Science.
+          I like tracing problems across the full path from an incoming file or API request
+          to the data a person ultimately relies on.
         </p>
       </section>
 
@@ -487,10 +366,12 @@ export default function Home() {
         </div>
       </section>
 
+      </main>
+
       <footer className="mt-14 border-t border-[var(--border)] pt-4 text-xs opacity-70">
         <p>Designed and built by Lakshay Bansal</p>
         <p className="mt-1">© {YEAR} Lakshay Bansal. All rights reserved.</p>
       </footer>
-    </main>
+    </div>
   );
 }
