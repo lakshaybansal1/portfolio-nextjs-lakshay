@@ -12,8 +12,8 @@ const projects: {title: string; description: string; stack: string; live?: strin
     "live": "/genesis"
   },
   {
-    "title": "Labourie — Labor Marketplace",
-    "description": "Full-stack labor marketplace connecting workers with customers through secure authentication, job management, Stripe payments, automated payouts, and platform analytics.",
+    "title": "CarryLocal — Albany Moving Help",
+    "description": "Local moving-help marketplace with separate hirer and worker accounts, job listings, applications, and booking status tracking.",
     "stack": "Next.js • PostgreSQL • Auth.js • Stripe • Tailwind CSS",
     "live": "https://labourieinusa.netlify.app/",
     "code": "https://github.com/lakshaybansal1/Labourie"
