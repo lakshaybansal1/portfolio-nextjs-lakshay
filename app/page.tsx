@@ -12,6 +12,11 @@ const projects: {title: string; description: string; stack: string; live?: strin
     "live": "/genesis"
   },
   {
+    "title": "GENESIS Coin (GNC) — Blockchain Research",
+    "description": "Independent cryptocurrency prototype under active development, exploring blockchain protocol design, transaction validation, security, and scalability. Not yet launched.",
+    "stack": "Blockchain • Cryptography • Distributed Systems"
+  },
+  {
     "title": "CarryLocal — Albany Moving Help",
     "description": "Local moving-help marketplace with separate hirer and worker accounts, job listings, applications, and booking status tracking.",
     "stack": "Next.js • PostgreSQL • Auth.js • Stripe • Tailwind CSS",
