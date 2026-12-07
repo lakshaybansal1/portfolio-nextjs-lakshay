@@ -14,7 +14,8 @@ const projects: {title: string; description: string; stack: string; live?: strin
   {
     "title": "GENESIS Coin (GNC) — Blockchain Research",
     "description": "Independent cryptocurrency prototype under active development, exploring blockchain protocol design, transaction validation, security, and scalability. Not yet launched.",
-    "stack": "Blockchain • Cryptography • Distributed Systems"
+    "stack": "Blockchain • Cryptography • Distributed Systems",
+    "live": "/genesis-coin"
   },
   {
     "title": "CarryLocal — Albany Moving Help",
@@ -112,7 +113,7 @@ export default function Home() {
                 <p className={index < 2 ? "mb-4 mt-3 text-sm text-teal-200" : "mb-4 mt-3 text-sm text-stone-400"}>{project.stack}</p>
                 {(project.live || project.code) && (
                   <div className="mt-auto flex flex-wrap gap-4 text-sm font-semibold">
-                    {project.live && <a className="underline hover:text-teal-300" href={project.live}>{project.live === "/genesis" ? "Private demo" : "Open live project"}</a>}
+                    {project.live && <a className="underline hover:text-teal-300" href={project.live}>{(project.live === "/genesis" || project.live === "/genesis-coin") ? "Private demo" : "Open live project"}</a>}
                     {project.code && <a className="underline hover:text-teal-300" href={project.code}>View source</a>}
                   </div>
                 )}
